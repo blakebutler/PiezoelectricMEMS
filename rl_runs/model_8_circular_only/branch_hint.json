@@ -1,0 +1,41 @@
+{
+  "checkin_num": 96,
+  "recipes": [
+    {
+      "name": "cross_model_5way_symmetric_rebuild",
+      "actions": [
+        "pack_die_template",
+        "symmetrize_layout",
+        "add_symmetric_twin_pair",
+        "diversify_resonance",
+        "tune_phase_fine",
+        "auto_pattern_unit_elecs"
+      ],
+      "mode": "radical_rebuild_5way"
+    },
+    {
+      "name": "trench_isolation_and_area_expansion",
+      "actions": [
+        "add_void_trench",
+        "widen_without_f0_shift",
+        "resize_unit",
+        "tune_voltage",
+        "tune_damping",
+        "flip_phase"
+      ],
+      "mode": null
+    },
+    {
+      "name": "material_swap_and_interference_fix",
+      "actions": [
+        "swap_material",
+        "add_symmetric_twin_pair",
+        "tune_phase_fine",
+        "remove_unit",
+        "add_unit",
+        "auto_pattern_unit_elecs"
+      ],
+      "mode": null
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "checkin_num": 93,
+  "recipes": [
+    {
+      "name": "topology_diversify_and_pack",
+      "actions": [
+        "swap_topology",
+        "diversify_resonance",
+        "pack_die_template",
+        "tune_phase_fine",
+        "auto_pattern_unit_elecs"
+      ],
+      "mode": "radical_rebuild_5way"
+    },
+    {
+      "name": "interference_mitigation_trenches",
+      "actions": [
+        "add_void_trench",
+        "symmetrize_layout",
+        "tune_phase_fine",
+        "resize_unit",
+        "tune_voltage"
+      ],
+      "mode": null
+    },
+    {
+      "name": "bass_recovery_cant_plat_split",
+      "actions": [
+        "swap_topology",
+        "add_symmetric_twin_pair",
+        "tune_damping",
+        "tune_phase_fine",
+        "widen_without_f0_shift"
+      ],
+      "mode": "radical_rebuild_3way"
+    }
+  ]
+}

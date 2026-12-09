@@ -1,0 +1,39 @@
+{
+  "checkin_num": 94,
+  "recipes": [
+    {
+      "name": "trench_isolated_4unit_rebuild",
+      "actions": [
+        "pack_die_template",
+        "symmetrize_layout",
+        "add_void_trench",
+        "tune_phase_fine",
+        "auto_pattern_unit_elecs",
+        "tune_voltage"
+      ],
+      "mode": "radical_rebuild_4way"
+    },
+    {
+      "name": "interference_mitigation_and_symmetry_boo",
+      "actions": [
+        "tune_phase_fine",
+        "flip_phase",
+        "add_void_trench",
+        "resize_move_electrode",
+        "tune_damping"
+      ],
+      "mode": null
+    },
+    {
+      "name": "bass_enriched_3unit_radical",
+      "actions": [
+        "swap_topology",
+        "diversify_resonance",
+        "tune_voltage",
+        "tune_phase_fine",
+        "auto_pattern_unit_elecs"
+      ],
+      "mode": "radical_rebuild_3way"
+    }
+  ]
+}

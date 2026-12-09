@@ -1,0 +1,39 @@
+======================================================================================
+MEMS PIEZOELECTRIC SPEAKER ARRAY — ANALYTICAL SYNTHESIS REPORT
+======================================================================================
+Drive Voltage: 3.50 V_rms | Residual Stress: ON | Back Cavity: INDEPENDENT
+Total Active Area: 42.00 mm^2 (65.6% of 8.0x8.0 mm die) | Trench/Void Area: 0.00 mm^2 | Total Power @ 1 kHz: 0.839 mW
+Mean SPL (60 Hz-15 kHz): 89.8 dB | Flatness (Std Dev): 4.07 dB | Max Destructive Interference Dip: -10.3 dB @ 975 Hz
+--------------------------------------------------------------------------------------
+ID  Topo  Mat       L x W (mm)  AR   f_flex   f_real   k(N/m)   w_pk(um) Warp(um) Stress(MPa) SF   
+--------------------------------------------------------------------------------------
+U1  BRG3  AlN+PDMS  7.00x2.75  2.5   8.17k    9.24k   1178.0   9.44     27.64    70.0        3.6  
+U5  CANT  AlN+PDMS  3.50x1.50  2.3   0.94k    0.94k   1.8      1.55     22.44    11.1        22.4 
+U15 PLAT  AlN+PDMS  5.00x3.50  1.4   7.70k    9.78k   787.0    1.66     1.85     56.5        4.4  
+--------------------------------------------------------------------------------------
+UNIT FREQUENCY COVERAGE & INTER-UNIT INTERFERENCE AUDIT:
+  U1 (Bridge 3rd Mode (Mid-Freq), Phase 0 deg, Elec: Custom Au (eta=82%, cov=88%)): Effective Band ~ 6765 Hz - 11107 Hz | Peak Resonance = 9235 Hz | Static Stroke = 0.79 um | Cap = 6.26 nF
+  U5 (Cantilever (Clamped-Free), Phase 0 deg, Elec: Custom Au (eta=1%, cov=52%)): Effective Band ~ 698 Hz - 1132 Hz | Peak Resonance = 943 Hz | Static Stroke = 0.13 um | Cap = 1.01 nF
+  U15 (Clamped Plate (High-Freq), Phase 180 deg, Elec: Custom Au (eta=38%, cov=56%)): Effective Band ~ 7166 Hz - 11766 Hz | Peak Resonance = 9775 Hz | Static Stroke = 0.14 um | Cap = 3.64 nF
+--------------------------------------------------------------------------------------
+VERTICAL MATERIAL STACKS (BOTTOM-TO-TOP ABOVE 500 um DRIE BACK CAVITY):
+  [3] AlN / SOI + 15um PDMS Seal (Xu '23): Total H = 25.45 um | z_NA = 5.41 um
+       Stack: [500 um Handle Si (DRIE Etched)] -> Si (10 um, +0 MPa) -> AlN (0.25 um, +30 MPa) -> Mo (0.2 um, +50 MPa) -> PDMS (15 um, +0 MPa)
+
+PLACED TOP AU ELECTRODES:
+  E1 (Au Electrode A / I (+V, 0°)): (0.50, 4.75) to (1.50, 7.50) mm | Size = 1.00 x 2.75 mm (2.75 mm^2)
+  E2 (Au Electrode A / I (+V, 0°)): (6.50, 4.75) to (7.50, 7.50) mm | Size = 1.00 x 2.75 mm (2.75 mm^2)
+  E3 (Au Electrode B / II (-V, 180°)): (1.75, 4.75) to (2.75, 7.50) mm | Size = 1.00 x 2.75 mm (2.75 mm^2)
+  E4 (Au Electrode B / II (-V, 180°)): (5.25, 4.75) to (6.25, 7.50) mm | Size = 1.00 x 2.75 mm (2.75 mm^2)
+  E5 (Au Electrode A / I (+V, 0°)): (3.00, 4.75) to (5.00, 7.50) mm | Size = 2.00 x 2.75 mm (5.50 mm^2)
+  E11 (Au Electrode A / I (+V, 0°)): (6.25, 3.25) to (7.25, 3.75) mm | Size = 1.00 x 0.50 mm (0.50 mm^2)
+  E12 (Au Electrode A / I (+V, 0°)): (6.25, 0.75) to (7.25, 1.25) mm | Size = 1.00 x 0.50 mm (0.50 mm^2)
+  E13 (Au Electrode B / II (-V, 180°)): (6.25, 1.50) to (7.25, 3.00) mm | Size = 1.00 x 1.50 mm (1.50 mm^2)
+  E29 (Au Electrode A / I (+V, 0°)): (1.00, 1.00) to (5.00, 3.50) mm | Size = 4.00 x 2.50 mm (10.00 mm^2)
+  E30 (Au Electrode B / II (-V, 180°)): (1.50, 1.50) to (4.50, 3.00) mm | Size = 3.00 x 1.50 mm (4.50 mm^2)
+
+DETECTED CROSSOVER / PHASE INTERFERENCE PAIRS:
+  [!] U5 <-> U15: Cancellation peak @ 739 Hz | Phase Diff = 164.9 deg | Edge Gap = 0.50 mm | Severity = 0.96
+  [!] U1 <-> U5: Cancellation peak @ 975 Hz | Phase Diff = 152.0 deg | Edge Gap = 0.75 mm | Severity = 0.68
+  [!] U1 <-> U15: Cancellation peak @ 10128 Hz | Phase Diff = 171.8 deg | Edge Gap = 0.75 mm | Severity = 0.51
+======================================================================================

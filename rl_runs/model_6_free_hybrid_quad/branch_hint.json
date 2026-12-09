@@ -1,0 +1,25 @@
+{
+  "checkin_num": 99,
+  "recipes": [
+    {
+      "name": "ai_sym_twin_pack",
+      "actions": [
+        "add_symmetric_twin_pair",
+        "widen_without_f0_shift",
+        "symmetrize_layout",
+        "pack_die_template",
+        "tune_phase_fine"
+      ],
+      "mode": null
+    },
+    {
+      "name": "ai_4way_sym_rebuild",
+      "actions": [
+        "tune_voltage",
+        "tune_damping",
+        "tune_phase_fine"
+      ],
+      "mode": "radical_rebuild_4way"
+    }
+  ]
+}

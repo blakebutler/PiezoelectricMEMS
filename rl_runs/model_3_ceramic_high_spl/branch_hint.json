@@ -1,0 +1,38 @@
+{
+  "checkin_num": 97,
+  "recipes": [
+    {
+      "name": "cross_model_5unit_trench_rebuild",
+      "actions": [
+        "add_unit",
+        "add_unit",
+        "swap_topology",
+        "diversify_resonance",
+        "add_void_trench",
+        "tune_voltage"
+      ],
+      "mode": "radical_rebuild_5way"
+    },
+    {
+      "name": "interference_mitigation_and_die_pack",
+      "actions": [
+        "add_void_trench",
+        "tune_phase_fine",
+        "widen_without_f0_shift",
+        "symmetrize_layout",
+        "pack_die_template"
+      ],
+      "mode": null
+    },
+    {
+      "name": "voltage_boost_topology_swap",
+      "actions": [
+        "tune_voltage",
+        "swap_topology",
+        "tune_damping",
+        "auto_pattern_unit_elecs"
+      ],
+      "mode": null
+    }
+  ]
+}

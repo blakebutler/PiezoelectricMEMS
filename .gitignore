@@ -1,0 +1,34 @@
+# Personal / machine-specific path files (never push to Git)
+file_paths_*.py
+
+# Python & OS artifacts
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+
+# Non-public research papers & course PDFs
+*.pdf
+
+# Local LLM weights (too large for Git)
+*.gguf
+*.bin
+*.safetensors
+
+# Archives, SQLite databases, and raw RL logs/checkpoints
+*.zip
+*.db
+*.db-wal
+*.db-shm
+*.jsonl
+rl_runs/progress_log.txt
+rl_runs/trends_report.md
+rl_runs/orchestrator_*.md
+rl_runs/trends_csv/
+rl_runs/model_*/checkpoint.json
+rl_runs/model_*/history.csv
+rl_runs/model_*/best_model_report.txt
+rl_runs/model_*/weights_override.json
+rl_runs_backup*/
+rl_sandbox/sandbox_runs*/

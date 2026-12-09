@@ -1,0 +1,43 @@
+{
+  "checkin_num": 95,
+  "recipes": [
+    {
+      "name": "5unit_crossband_rebuild_with_trenches",
+      "actions": [
+        "add_unit",
+        "add_unit",
+        "add_symmetric_twin_pair",
+        "symmetrize_layout",
+        "pack_die_template",
+        "auto_pattern_unit_elecs",
+        "tune_voltage"
+      ],
+      "mode": "radical_rebuild_5way"
+    },
+    {
+      "name": "4unit_brg3_cant_symmetric_boost",
+      "actions": [
+        "add_unit",
+        "add_symmetric_twin_pair",
+        "symmetrize_layout",
+        "pack_die_template",
+        "diversify_resonance",
+        "tune_damping",
+        "tune_phase_fine"
+      ],
+      "mode": "radical_rebuild_4way"
+    },
+    {
+      "name": "fix_interference_and_expand",
+      "actions": [
+        "add_void_trench",
+        "move_unit",
+        "symmetrize_layout",
+        "pack_die_template",
+        "tune_phase_fine",
+        "flip_phase"
+      ],
+      "mode": null
+    }
+  ]
+}

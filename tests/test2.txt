@@ -1,0 +1,58 @@
+======================================================================================
+MEMS PIEZOELECTRIC SPEAKER ARRAY — ANALYTICAL SYNTHESIS REPORT
+======================================================================================
+Drive Voltage: 3.50 V_rms | Residual Stress: ON | Back Cavity: INDEPENDENT
+Total Active Area: 37.75 mm^2 (59.0% of 8.0x8.0 mm die) | Trench/Void Area: 0.44 mm^2 | Total Power @ 1 kHz: 0.834 mW
+Mean SPL (60 Hz-15 kHz): 102.9 dB | Flatness (Std Dev): 10.03 dB | Max Destructive Interference Dip: -11.4 dB @ 3018 Hz
+--------------------------------------------------------------------------------------
+ID  Topo  Mat       L x W (mm)  AR   f_flex   f_real   k(N/m)   w_pk(um) Warp(um) Stress(MPa) SF   
+--------------------------------------------------------------------------------------
+U1  BRG3  AlN+PDMS  7.00x2.75  2.5   8.17k    9.24k   1178.0   9.44     27.64    70.0        3.6  
+U2  RFC   AlN+PDMS  3.50x1.50  2.3  14.83k   15.25k   1360.2   0.70     0.56     14.2        17.6 
+U3  CANT  AlN+PDMS  2.00x1.00  2.0   2.88k    2.88k   6.3      8.61     6.62     29.2        8.5  
+U5  CANT  AlN+PDMS  3.50x1.50  2.3   0.94k    0.94k   1.8      1.55     22.44    11.1        22.4 
+U12 CANT  RFC-PZT   3.00x2.00  1.5   0.39k    0.39k   0.3      268.09   1.53     91.8        1.5  
+--------------------------------------------------------------------------------------
+UNIT FREQUENCY COVERAGE & INTER-UNIT INTERFERENCE AUDIT:
+  U1 (Bridge 3rd Mode (Mid-Freq), Phase 0 deg, Elec: Custom Au (eta=82%, cov=88%)): Effective Band ~ 6765 Hz - 11107 Hz | Peak Resonance = 9235 Hz | Static Stroke = 0.79 um | Cap = 6.26 nF
+  U2 (Rigid-Flexible Piston (RFC), Phase 0 deg, Elec: Custom Au (eta=14%, cov=30%)): Effective Band ~ 11236 Hz - 18237 Hz | Peak Resonance = 15247 Hz | Static Stroke = 0.06 um | Cap = 0.59 nF
+  U3 (Cantilever (Clamped-Free), Phase 0 deg, Elec: Custom Au (eta=33%, cov=38%)): Effective Band ~ 2111 Hz - 3465 Hz | Peak Resonance = 2879 Hz | Static Stroke = 0.72 um | Cap = 0.28 nF
+  U5 (Cantilever (Clamped-Free), Phase 0 deg, Elec: Custom Au (eta=1%, cov=52%)): Effective Band ~ 698 Hz - 1132 Hz | Peak Resonance = 943 Hz | Static Stroke = 0.13 um | Cap = 1.01 nF
+  U12 (Cantilever (Clamped-Free), Phase 0 deg, Elec: Custom Au (eta=10%, cov=12%)): Effective Band ~ 287 Hz - 466 Hz | Peak Resonance = 390 Hz | Static Stroke = 22.42 um | Cap = 2.71 nF
+--------------------------------------------------------------------------------------
+VERTICAL MATERIAL STACKS (BOTTOM-TO-TOP ABOVE 500 um DRIE BACK CAVITY):
+  [3] AlN / SOI + 15um PDMS Seal (Xu '23): Total H = 25.45 um | z_NA = 5.41 um
+       Stack: [500 um Handle Si (DRIE Etched)] -> Si (10 um, +0 MPa) -> AlN (0.25 um, +30 MPa) -> Mo (0.2 um, +50 MPa) -> PDMS (15 um, +0 MPa)
+  [4] RFC PZT + Parylene-C Hinge (Zheng '25): Total H = 7.65 um | z_NA = 2.13 um
+       Stack: [500 um Handle Si (DRIE Etched)] -> Si (2.2 um, +0 MPa) -> PZT (2.7 um, -15 MPa) -> Au/Pt (0.45 um, +70 MPa) -> Parylene-C (2.3 um, +5 MPa)
+
+TRENCHES & NEGATIVE CUTOUTS:
+  T1 (VOID): (2.25, 0.50) to (2.50, 1.50) mm | Size = 0.25 x 1.00 mm (0.25 mm^2)
+  T2 (VOID): (5.50, 0.75) to (5.75, 1.50) mm | Size = 0.25 x 0.75 mm (0.19 mm^2)
+
+PLACED TOP AU ELECTRODES:
+  E1 (Au Electrode A / I (+V, 0°)): (0.50, 4.75) to (1.50, 7.50) mm | Size = 1.00 x 2.75 mm (2.75 mm^2)
+  E2 (Au Electrode A / I (+V, 0°)): (6.50, 4.75) to (7.50, 7.50) mm | Size = 1.00 x 2.75 mm (2.75 mm^2)
+  E3 (Au Electrode B / II (-V, 180°)): (1.75, 4.75) to (2.75, 7.50) mm | Size = 1.00 x 2.75 mm (2.75 mm^2)
+  E4 (Au Electrode B / II (-V, 180°)): (5.25, 4.75) to (6.25, 7.50) mm | Size = 1.00 x 2.75 mm (2.75 mm^2)
+  E5 (Au Electrode A / I (+V, 0°)): (3.00, 4.75) to (5.00, 7.50) mm | Size = 2.00 x 2.75 mm (5.50 mm^2)
+  E6 (Au Electrode A / I (+V, 0°)): (0.75, 0.75) to (1.75, 1.25) mm | Size = 1.00 x 0.50 mm (0.50 mm^2)
+  E7 (Au Electrode A / I (+V, 0°)): (0.75, 3.25) to (1.75, 3.75) mm | Size = 1.00 x 0.50 mm (0.50 mm^2)
+  E8 (Au Electrode B / II (-V, 180°)): (0.75, 2.00) to (1.75, 2.50) mm | Size = 1.00 x 0.50 mm (0.50 mm^2)
+  E10 (Au Electrode A / I (+V, 0°)): (3.25, 0.75) to (4.75, 1.25) mm | Size = 1.50 x 0.50 mm (0.75 mm^2)
+  E11 (Au Electrode A / I (+V, 0°)): (6.25, 3.25) to (7.25, 3.75) mm | Size = 1.00 x 0.50 mm (0.50 mm^2)
+  E12 (Au Electrode A / I (+V, 0°)): (6.25, 0.75) to (7.25, 1.25) mm | Size = 1.00 x 0.50 mm (0.50 mm^2)
+  E13 (Au Electrode B / II (-V, 180°)): (6.25, 1.50) to (7.25, 3.00) mm | Size = 1.00 x 1.50 mm (1.50 mm^2)
+  E28 (Au Electrode B / II (-V, 180°)): (3.25, 2.75) to (4.75, 3.25) mm | Size = 1.50 x 0.50 mm (0.75 mm^2)
+
+DETECTED CROSSOVER / PHASE INTERFERENCE PAIRS:
+  [!] U2 <-> U12: Cancellation peak @ 5560 Hz | Phase Diff = 179.3 deg | Edge Gap = 0.50 mm | Severity = 1.00
+  [!] U3 <-> U12: Cancellation peak @ 4466 Hz | Phase Diff = 175.2 deg | Edge Gap = 0.50 mm | Severity = 1.00
+  [!] U2 <-> U5: Cancellation peak @ 20 Hz | Phase Diff = 176.9 deg | Edge Gap = 4.00 mm | Severity = 0.99
+  [!] U3 <-> U5: Cancellation peak @ 1119 Hz | Phase Diff = 164.2 deg | Edge Gap = 1.00 mm | Severity = 0.96
+  [!] U1 <-> U3: Cancellation peak @ 3018 Hz | Phase Diff = 161.5 deg | Edge Gap = 3.25 mm | Severity = 0.91
+  [!] U1 <-> U2: Cancellation peak @ 15880 Hz | Phase Diff = 160.5 deg | Edge Gap = 0.75 mm | Severity = 0.89
+  [!] U2 <-> U3: Cancellation peak @ 20 Hz | Phase Diff = 177.0 deg | Edge Gap = 1.00 mm | Severity = 0.69
+  [!] U1 <-> U5: Cancellation peak @ 975 Hz | Phase Diff = 152.0 deg | Edge Gap = 0.75 mm | Severity = 0.68
+  [!] U5 <-> U12: Cancellation peak @ 986 Hz | Phase Diff = 138.9 deg | Edge Gap = 0.50 mm | Severity = 0.31
+======================================================================================

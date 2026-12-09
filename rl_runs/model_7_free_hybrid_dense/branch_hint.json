@@ -1,0 +1,40 @@
+{
+  "checkin_num": 92,
+  "recipes": [
+    {
+      "name": "cross_model_5way_rebuild_trench_isolated",
+      "actions": [
+        "pack_die_template",
+        "add_void_trench",
+        "swap_material",
+        "diversify_resonance",
+        "tune_voltage",
+        "tune_phase_fine"
+      ],
+      "mode": "radical_rebuild_5way"
+    },
+    {
+      "name": "bass_boost_brg1_rfc_rebuild",
+      "actions": [
+        "swap_topology",
+        "swap_material",
+        "resize_unit",
+        "tune_voltage",
+        "auto_pattern_unit_elecs",
+        "tune_damping"
+      ],
+      "mode": "radical_rebuild_3way"
+    },
+    {
+      "name": "interference_fix_symmetric_pack",
+      "actions": [
+        "add_void_trench",
+        "flip_phase",
+        "symmetrize_layout",
+        "tune_phase_fine",
+        "widen_without_f0_shift"
+      ],
+      "mode": null
+    }
+  ]
+}

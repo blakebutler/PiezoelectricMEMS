@@ -1,0 +1,39 @@
+{
+  "checkin_num": 98,
+  "recipes": [
+    {
+      "name": "5unit_dense_pack_with_trenches",
+      "actions": [
+        "pack_die_template",
+        "add_unit",
+        "add_symmetric_twin_pair",
+        "diversify_resonance",
+        "auto_pattern_unit_elecs",
+        "tune_voltage"
+      ],
+      "mode": "radical_rebuild_5way"
+    },
+    {
+      "name": "4unit_band_split_trench_isolated",
+      "actions": [
+        "symmetrize_layout",
+        "add_unit",
+        "add_void_trench",
+        "tune_phase_fine",
+        "auto_pattern_unit_elecs"
+      ],
+      "mode": "radical_rebuild_4way"
+    },
+    {
+      "name": "expand_and_fix_U10_electrode",
+      "actions": [
+        "resize_unit",
+        "widen_without_f0_shift",
+        "auto_pattern_unit_elecs",
+        "add_void_trench",
+        "tune_damping"
+      ],
+      "mode": null
+    }
+  ]
+}
