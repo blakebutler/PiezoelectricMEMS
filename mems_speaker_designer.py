@@ -1834,7 +1834,8 @@ def generate_report_and_plots(
 # 5. INTERACTIVE DRAG-AND-DROP CANVAS UI (WITH RIGHT-SIDE TOOLBAR & Z-VIEW)
 # ==============================================================================
 class InteractiveChipCanvas:
-    def __init__(self, die_size_mm: float = 8.0, snap_mm: float = 0.25, show: bool = True):
+    def __init__(self, die_size_mm: float = 8.0, snap_mm: float = 0.25, show: bool = True,
+                 initial_layout_path: Optional[str] = None):
         self.die_size = die_size_mm
         self.snap = snap_mm
         self.units: List[SpeakerUnit] = []
@@ -1881,6 +1882,9 @@ class InteractiveChipCanvas:
         self.fig.canvas.mpl_connect("motion_notify_event", self.on_motion)
         self.fig.canvas.mpl_connect("button_release_event", self.on_release)
         self.fig.canvas.mpl_connect("key_press_event", self.on_key)
+
+        if initial_layout_path:
+            self.load_design_from_path(initial_layout_path, push_history=False)
 
         self.redraw()
         if show:
@@ -2128,26 +2132,34 @@ class InteractiveChipCanvas:
         )
 
         # 6. ACTIONS
-        axp.text(0.035, 0.160, "ACTIONS", ha="left", va="center", fontsize=7.4, fontweight="bold", color="#334155")
+        axp.text(0.035, 0.158, "ACTIONS", ha="left", va="center", fontsize=7.4, fontweight="bold", color="#334155")
         self._draw_panel_button(
-            0.03, 0.120, 0.94, 0.027, "[k] Load Cheng '23 3-Unit Preset",
-            self.load_cheng_preset, active=False, accent="#334155", fontsize=7.2
+            0.03, 0.128, 0.455, 0.023, "[i] Import JSON",
+            self.import_design_dialog, active=False, accent="#2563EB", center=True, fontsize=7.1
         )
         self._draw_panel_button(
-            0.03, 0.084, 0.94, 0.027, "[w] Auto-Pattern Au Electrodes (Mode-Matched)",
-            self.auto_pattern_electrodes, active=False, accent="#d97706", fontsize=7.1
+            0.515, 0.128, 0.455, 0.023, "[j] Save JSON",
+            self.save_design_dialog, active=False, accent="#0284C7", center=True, fontsize=7.1
         )
         self._draw_panel_button(
-            0.03, 0.047, 0.455, 0.027, "[u] Undo",
-            self._undo, active=False, accent="#475569", center=True, fontsize=7.2
+            0.03, 0.100, 0.94, 0.023, "[k] Load Cheng '23 3-Unit Preset",
+            self.load_cheng_preset, active=False, accent="#334155", fontsize=7.1
         )
         self._draw_panel_button(
-            0.515, 0.047, 0.455, 0.027, "[x] Clear All",
-            self._clear_all, active=False, accent="#dc2626", center=True, fontsize=7.2
+            0.03, 0.072, 0.94, 0.023, "[w] Auto-Pattern Au Electrodes (Mode-Matched)",
+            self.auto_pattern_electrodes, active=False, accent="#d97706", fontsize=7.0
         )
         self._draw_panel_button(
-            0.03, 0.009, 0.94, 0.029, "[Enter] SYNTHESIZE & GENERATE REPORT",
-            self._synthesize, active=True, accent="#059669", center=True, fontsize=7.6
+            0.03, 0.044, 0.455, 0.023, "[u] Undo",
+            self._undo, active=False, accent="#475569", center=True, fontsize=7.1
+        )
+        self._draw_panel_button(
+            0.515, 0.044, 0.455, 0.023, "[x] Clear All",
+            self._clear_all, active=False, accent="#dc2626", center=True, fontsize=7.1
+        )
+        self._draw_panel_button(
+            0.03, 0.008, 0.94, 0.028, "[Enter] SYNTHESIZE & GENERATE REPORT",
+            self._synthesize, active=True, accent="#059669", center=True, fontsize=7.5
         )
 
     def _set_tool(self, mode: str):
@@ -2568,6 +2580,157 @@ class InteractiveChipCanvas:
             self.next_uid += 1
         self.redraw()
 
+    @staticmethod
+    def _pick_json_file(mode: str = "open") -> Optional[str]:
+        """Opens a native OS file picker for importing or saving a design JSON."""
+        try:
+            import tkinter as tk
+            from tkinter import filedialog
+            root = tk.Tk()
+            root.withdraw()
+            try:
+                root.attributes("-topmost", True)
+            except Exception:
+                pass
+            if mode == "save":
+                path = filedialog.asksaveasfilename(
+                    title="Save MEMS Array Design JSON",
+                    defaultextension=".json",
+                    initialfile="my_mems_design.json",
+                    filetypes=[("MEMS Design JSON", "*.json"), ("All Files", "*.*")],
+                )
+            else:
+                path = filedialog.askopenfilename(
+                    title="Import MEMS Design or RL Checkpoint JSON",
+                    filetypes=[("MEMS Design / Checkpoint JSON", "*.json"), ("All Files", "*.*")],
+                )
+            root.destroy()
+            return path or None
+        except Exception as exc:
+            print(f"[File Dialog] Unavailable ({exc}). Pass path via CLI: python mems_speaker_designer.py <file.json>")
+            return None
+
+    def save_design_to_path(self, path: str) -> str:
+        """Saves current canvas units, trenches, electrodes, and drive settings to JSON."""
+        payload = {
+            "units": [asdict(u) for u in self.units],
+            "trenches": [asdict(t) for t in self.trenches],
+            "electrodes": [asdict(e) for e in self.electrodes],
+            "V_rms": float(self.V_rms),
+            "shared_cavity": bool(self.shared_cavity),
+            "include_stress": bool(self.include_stress),
+            "y_cut": float(self.y_cut),
+        }
+        os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(payload, f, indent=2)
+        print(f"[Saved Design] {len(self.units)} units, {len(self.electrodes)} electrodes, "
+              f"{len(self.trenches)} trenches -> {path}")
+        return path
+
+    def load_design_from_path(self, path: str, push_history: bool = True) -> bool:
+        """
+        Loads a design from either a saved `*_layout.json` OR an RL `checkpoint.json`
+        (automatically extracting `best_state` / `current_state` if present).
+        """
+        if not os.path.isfile(path):
+            print(f"[Import Error] File not found: {path}")
+            return False
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                raw = json.load(f)
+        except Exception as exc:
+            print(f"[Import Error] Could not parse JSON ({path}): {exc}")
+            return False
+
+        # Auto-detect RL checkpoint.json vs standard layout JSON
+        state = raw
+        source_label = "layout"
+        if "units" not in raw:
+            if isinstance(raw.get("best_state"), dict) and "units" in raw["best_state"]:
+                state = raw["best_state"]
+                source_label = f"RL champion ({raw.get('model_id', 'checkpoint')})"
+            elif isinstance(raw.get("current_state"), dict) and "units" in raw["current_state"]:
+                state = raw["current_state"]
+                source_label = f"RL state ({raw.get('model_id', 'checkpoint')})"
+            else:
+                print(f"[Import Error] JSON has no 'units' or 'best_state' field: {path}")
+                return False
+
+        if push_history:
+            self._push_history()
+
+        units: List[SpeakerUnit] = []
+        for idx, ud in enumerate(state.get("units", []), start=1):
+            units.append(SpeakerUnit(
+                uid=int(ud.get("uid", idx)),
+                topology=str(ud["topology"]),
+                material=str(ud["material"]),
+                x1=float(ud["x1"]),
+                y1=float(ud["y1"]),
+                x2=float(ud["x2"]),
+                y2=float(ud["y2"]),
+                phase_deg=float(ud.get("phase_deg", 0.0)),
+                Q_factor=float(ud["Q_factor"]) if ud.get("Q_factor") is not None else None,
+            ))
+
+        trenches: List[Trench] = []
+        for idx, td in enumerate(state.get("trenches", []), start=1):
+            trenches.append(Trench(
+                tid=int(td.get("tid", idx)),
+                x1=float(td["x1"]),
+                y1=float(td["y1"]),
+                x2=float(td["x2"]),
+                y2=float(td["y2"]),
+                mode=str(td.get("mode", "void")),
+            ))
+
+        electrodes: List[Electrode] = []
+        for idx, ed in enumerate(state.get("electrodes", []), start=1):
+            electrodes.append(Electrode(
+                eid=int(ed.get("eid", idx)),
+                etype=str(ed.get("etype", "A")),
+                x1=float(ed["x1"]),
+                y1=float(ed["y1"]),
+                x2=float(ed["x2"]),
+                y2=float(ed["y2"]),
+            ))
+
+        self.units = units
+        self.trenches = trenches
+        self.electrodes = electrodes
+        self.next_uid = max((u.uid for u in units), default=0) + 1
+        self.next_tid = max((t.tid for t in trenches), default=0) + 1
+        self.next_eid = max((e.eid for e in electrodes), default=0) + 1
+
+        if "V_rms" in state:
+            self.V_rms = float(state["V_rms"])
+        if "shared_cavity" in state:
+            self.shared_cavity = bool(state["shared_cavity"])
+        if "include_stress" in state:
+            self.include_stress = bool(state["include_stress"])
+        if "y_cut" in state:
+            self.y_cut = float(state["y_cut"])
+        elif units:
+            # Place cross-section cutline through the largest unit's vertical center
+            main_u = max(units, key=lambda u: abs((u.x2 - u.x1) * (u.y2 - u.y1)))
+            self.y_cut = self._snap(0.5 * (main_u.y1 + main_u.y2))
+
+        print(f"[Imported {source_label}] {len(units)} units, {len(electrodes)} electrodes, "
+              f"{len(trenches)} trenches (V_rms={self.V_rms:.2f}V) <- {path}")
+        self.redraw()
+        return True
+
+    def import_design_dialog(self):
+        path = self._pick_json_file(mode="open")
+        if path:
+            self.load_design_from_path(path, push_history=True)
+
+    def save_design_dialog(self):
+        path = self._pick_json_file(mode="save")
+        if path:
+            self.save_design_to_path(path)
+
     def load_cheng_preset(self):
         """Loads Cheng et al. (2023) 3-unit monolithic array: three 5.0 x 1.5 mm diaphragms."""
         self._push_history()
@@ -2626,6 +2789,10 @@ class InteractiveChipCanvas:
             self._undo()
         elif key == "x":
             self._clear_all()
+        elif key in ("i", "ctrl+o"):
+            self.import_design_dialog()
+        elif key in ("j", "ctrl+s"):
+            self.save_design_dialog()
         elif key == "k":
             self.load_cheng_preset()
         elif key == "enter":
@@ -2711,4 +2878,12 @@ if __name__ == "__main__":
     if "--text" in sys.argv:
         run_text_mode()
     else:
-        InteractiveChipCanvas(die_size_mm=8.0, snap_mm=0.25)
+        load_path = None
+        for idx, arg in enumerate(sys.argv[1:], start=1):
+            if arg == "--load" and idx + 1 < len(sys.argv):
+                load_path = sys.argv[idx + 1]
+                break
+            elif not arg.startswith("-") and arg.lower().endswith(".json"):
+                load_path = arg
+                break
+        InteractiveChipCanvas(die_size_mm=8.0, snap_mm=0.25, initial_layout_path=load_path)
