@@ -2255,8 +2255,12 @@ class InteractiveChipCanvas:
                 _add_frac(0.18, 0.82, 0.18, 0.82, "B")
                 _add_frac(0.36, 0.64, 0.36, 0.64, "C")
             else:
-                # Circular membrane: concentric 70% Au-A center
-                _add_frac(0.15, 0.85, 0.15, 0.85, "A")
+                # Circular membrane (0,1) mode: inner Au-A + 4 outer-rim Au-B pads at r ≈ 0.707R
+                _add_frac(0.22, 0.78, 0.22, 0.78, "A")
+                _add_frac(0.03, 0.18, 0.22, 0.78, "B")
+                _add_frac(0.82, 0.97, 0.22, 0.78, "B")
+                _add_frac(0.22, 0.78, 0.03, 0.18, "B")
+                _add_frac(0.22, 0.78, 0.82, 0.97, "B")
         print(f"Auto-patterned {len(self.electrodes)} mode-matched Au electrodes across {len(self.units)} unit(s).")
         self.redraw()
 
